@@ -2,8 +2,16 @@
 interface Props {
 	title: string;
 	bodyClass: string;
+	description?: string;
 }
-const { title, bodyClass } = Astro.props;
+const {
+	title,
+	bodyClass,
+	description = 'Kiota Sports Academy nurtures talent and character with professional, structured talent development in Africa.',
+} = Astro.props;
+// Pages are served as /about/, so the canonical always ends in a slash.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
 <html lang="en" class="no-js">
@@ -12,6 +20,9 @@ const { title, bodyClass } = Astro.props;
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<title>Kiota Sports Academy | {title}</title>
+	<meta name="description" content={description}>
+	<link rel="canonical" href={canonical.href}>
+	<link rel="preload" href="/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 	<link rel="shortcut icon" href="/favicon.ico">
 
