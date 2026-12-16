@@ -1,4 +1,18 @@
-@import url('https://fonts.googleapis.com/css?family=Roboto|Teko&display=swap');
+/* Roboto and Teko, served from this site instead of Google Fonts (see /fonts for licenses) */
+@font-face {
+	font-family: 'Roboto';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/roboto-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Teko';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/teko-latin-400-normal.woff2') format('woff2');
+}
 
 body {
 	margin-top: 85px;
